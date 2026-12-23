@@ -62,3 +62,7 @@ Then give honest feedback. The Dubai version became much better after "the boat 
 ## Credits
 
 Inspired by Jad's [Eight Pearls](https://claude.ai/artifact/CsVtL68Hstpy57u6ZTKHBm), a 3D story of Qatar made with Claude. The engine and cities here were written separately, with Claude. 3D rendering uses [three.js](https://threejs.org) (MIT licence).
+
+## License
+
+[MIT](LICENSE). Use it, change it and share what you make. Please keep the copyright notice.
