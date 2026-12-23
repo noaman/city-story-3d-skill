@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{{TITLE}}</title>
+<meta name="claude:search" content="{{SEARCH}}">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{FONTS_URL}}">
+<style>
+:root{color-scheme:dark;--accent:{{ACCENT}};--on-accent:{{ON_ACCENT}};--ground:{{GROUND}};--text:#fff8ee;--title:{{TITLE_FONT}};--words:{{BODY_FONT}};--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px);--t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;overflow:hidden;background:var(--ground);color:var(--text);font:400 17px/1.5 var(--words);-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}h1,h2{font-family:var(--title);font-weight:600;line-height:1.04;text-wrap:balance}p{text-wrap:pretty}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}:focus-visible{outline:2px solid #fff;outline-offset:3px}[hidden]{display:none!important}
+#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;opacity:0;transition:opacity 1.6s}.loaded #gl{opacity:1}#gl:active{cursor:grabbing}
+.lay{position:fixed;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}.lay.on{opacity:1;visibility:visible}
+.go{min-height:52px;padding:0 26px;background:var(--accent);color:var(--on-accent);font-weight:700;border-radius:4px;transition:filter .2s,opacity .4s}.go:hover{filter:brightness(1.12)}.go:disabled{opacity:.4;cursor:default}
+.alt{min-height:52px;padding:0 20px;border-radius:4px;box-shadow:inset 0 0 0 1.5px rgba(255,248,238,.65);font-weight:500;background:rgba(0,0,0,.18)}.alt:hover{background:rgba(255,255,255,.14)}.alt:disabled{opacity:.4;cursor:default}.row{display:flex;flex-wrap:wrap;gap:12px}
+#veil{position:fixed;inset:0;background:var(--ground);opacity:0;pointer-events:none;transition:opacity .3s}#veil.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="gl" aria-label="{{TITLE}}"></canvas><div id="veil"></div>
+<style>
+#shade{position:fixed;inset:0;pointer-events:none;transition:opacity 1s;background:linear-gradient(90deg,rgba(8,20,54,.8),rgba(8,20,54,.46) 30%,transparent 56%),linear-gradient(0deg,rgba(8,20,54,.5),transparent 24%)}[dir=rtl] #shade{background:linear-gradient(270deg,rgba(8,20,54,.8),rgba(8,20,54,.46) 30%,transparent 56%),linear-gradient(0deg,rgba(8,20,54,.5),transparent 24%)}.flying #shade,.film #shade{opacity:.25}.ended #shade{opacity:0}
+#open{inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:18px;padding:calc(80px + var(--t)) calc(6vw + var(--r)) calc(9vh + var(--b)) calc(6vw + var(--l))}#open>*{pointer-events:auto;max-width:34ch}#open h1{font-size:clamp(54px,8vw,118px);max-width:7.5ch;margin-inline-start:-.03em}#sub{font-size:clamp(19px,1.9vw,25px);line-height:1.35}
+#load{display:flex;align-items:center;gap:12px;font-size:15px;min-height:24px;opacity:.9}#load i{width:130px;height:3px;background:linear-gradient(var(--accent),var(--accent)) no-repeat 0/calc(var(--p,0)*100%) 100%,rgba(255,255,255,.25)}.loaded #load .l,.loaded #load i{display:none}body:not(.loaded) #load .h{display:none}
+@media(max-aspect-ratio:1/1){#shade{background:linear-gradient(0deg,rgba(6,8,20,.86),rgba(6,8,20,.5) 40%,transparent 64%)!important}#open{justify-content:space-between}#open h1{font-size:clamp(52px,16vw,96px)}}
+</style>
+<div id="shade"></div>
+<section id="open" class="lay on"><h1 data-t="title">{{TITLE}}</h1><div style="display:grid;gap:18px"><p id="sub" data-t="sub">{{DESCRIPTION}}</p><p data-t="intro"></p><div class="row"><button id="start" class="go" type="button" data-t="start" disabled>Begin</button><button id="film" class="alt" type="button" data-t="film" disabled>Watch as a film</button></div><div id="load"><span class="l" data-t="loading">Loading</span><i></i><span class="h" data-t="sound"></span></div></div></section>
+<style>
+#tools{position:fixed;z-index:5;top:calc(14px + var(--t));inset-inline-end:calc(14px + var(--r));display:flex;gap:6px}#tools button{min-width:46px;height:46px;padding:0 12px;border-radius:4px;background:rgba(6,8,20,.42);display:grid;place-items:center}#tools button:hover{background:rgba(6,8,20,.7)}#tools svg{width:20px;height:20px;fill:currentColor}#tools [aria-pressed=true] .a,#tools button:not([aria-pressed=true]) .z{display:none}
+#dest{inset-inline:0;top:16%;text-align:center;pointer-events:none;text-shadow:0 2px 30px rgba(6,8,20,.7);padding:0 20px}#dest b{display:block;font:600 clamp(40px,6.6vw,92px)/1.05 var(--title)}#dest i{font-style:normal;font-size:22px}
+#panel{inset-inline-start:calc(6vw + var(--l));bottom:calc(104px + var(--b));width:min(440px,calc(100vw - 12vw));text-shadow:0 1px 16px rgba(6,8,20,.7)}#who{display:flex;gap:12px;align-items:center;margin-bottom:12px;font-weight:500}#who::before{content:"";width:26px;height:12px;background:var(--c)}#local{opacity:.85}#head{font-size:clamp(32px,3.7vw,54px);margin-bottom:14px}#body{margin-bottom:22px;min-height:4.5em}#head,#body,#act{transition:opacity .35s}.swap #head,.swap #body,.swap #act{opacity:0}#act.go2{background:#fff8ee;color:#1d1a2a}
+#hint{position:fixed;inset-inline-end:calc(24px + var(--r));bottom:calc(92px + var(--b));font-size:15px;opacity:0;transition:opacity .6s;pointer-events:none;text-shadow:0 1px 8px #000}body:has(#panel.on):not(.looked) #hint{opacity:.9}
+#cap{inset-inline:0;bottom:calc(86px + var(--b));text-align:center;padding:0 24px;pointer-events:none;text-shadow:0 2px 20px rgba(6,8,20,.85)}#cap b{display:block;font:600 clamp(28px,3.6vw,54px)/1.1 var(--title)}#cap i{font-style:normal;font-size:19px}
+@media(max-aspect-ratio:1/1){#panel{bottom:calc(84px + var(--b))}#head{font-size:clamp(29px,8.4vw,46px)}#panel .go{width:100%}#hint{display:none}#body{min-height:6em;margin-bottom:14px}}@media(max-height:520px){#panel{bottom:66px}#head{font-size:28px;margin-bottom:6px}#body{min-height:0;font-size:15px;margin-bottom:10px}#open{padding-bottom:24px;gap:10px}#open h1{font-size:44px;max-width:none}.go,.alt{min-height:44px}#hint{display:none}}
+</style>
+<nav id="tools"><button id="lang" type="button"></button><button id="pause" type="button" aria-pressed="false"><svg class="a" viewBox="0 0 20 20"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg><svg class="z" viewBox="0 0 20 20"><path d="M5 2.5v15l12-7.5z"/></svg></button><button id="mute" type="button" aria-pressed="false"><svg class="a" viewBox="0 0 20 20"><path d="M2 7h4l5-4v14l-5-4H2zM13.5 6.5a5 5 0 010 7l-1-1a3.500 3.500 0 000-5z"/></svg><svg class="z" viewBox="0 0 20 20"><path d="M2 7h4l5-4v14l-5-4H2zM13 8l1-1 2 2 2-2 1 1-2 2 2 2-1 1-2-2-2 2-1-1 2-2z"/></svg></button></nav>
+<div id="dest" class="lay" aria-live="polite"><b></b><i></i></div>
+<section id="panel" class="lay" inert aria-live="polite"><div id="who"><span id="place"></span><span id="local"></span></div><h2 id="head"></h2><p id="body"></p><button id="act" class="go" type="button"><span></span></button></section>
+<div id="hint" data-t="steer"></div><div id="cap" class="lay"><b></b><i></i></div>
+<style>
+#ribbon{inset-inline:0;bottom:0;display:flex;padding-bottom:var(--b);z-index:4}#ribbon button{flex:1;height:52px;padding:0;position:relative}#ribbon i{position:absolute;inset:auto 0 0;height:12px;background:rgba(255,248,238,.2);box-shadow:inset -1px 0 rgba(6,8,20,.5);overflow:hidden;transition:height .3s}#ribbon i::after{content:"";position:absolute;inset:0;background:var(--w) 0 50%/auto 100%;clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.3,0,.2,1)}[dir=rtl] #ribbon i::after{clip-path:inset(0 0 0 100%)}#ribbon .got i::after{clip-path:inset(0)!important}#ribbon .here i,#ribbon button:hover i{height:24px}#ribbon span{position:absolute;bottom:28px;inset-inline:0;font-size:13px;font-weight:500;opacity:0;transition:opacity .2s;text-shadow:0 1px 6px #000,0 0 2px #000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}#ribbon .here span,#ribbon button:hover span,#ribbon button:focus-visible span{opacity:1}@media(max-width:760px){#ribbon span{display:none}}.film #ribbon{pointer-events:none}.film #ribbon span{display:none}
+#end{inset:0;overflow-y:auto;background:rgba(6,8,20,.62);padding:calc(76px + var(--t)) calc(6vw + var(--r)) 90px calc(6vw + var(--l))}#end>div{min-height:100%;max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}#card{width:100%;aspect-ratio:1500/1050;display:block;background:#222;box-shadow:0 24px 70px rgba(0,0,0,.5);transform:rotate(-1.2deg)}#end h2{font-size:clamp(34px,4vw,60px);margin-bottom:14px}#name{display:block;width:100%;height:52px;margin:22px 0 14px;padding:0 16px;border:0;border-bottom:2px solid var(--accent);background:rgba(255,255,255,.12);border-radius:4px 4px 0 0;font-size:18px}#name::placeholder{color:rgba(255,248,238,.75)}#keep,#end small,#end details{font-size:15px;margin-top:14px;display:block}#end summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#end ul{margin:0;padding-inline-start:18px}#end a{color:inherit}
+@media(max-width:860px){#end>div{grid-template-columns:minmax(0,1fr);align-content:start}}
+#words{display:none}.nogl{overflow:auto}.nogl>*{display:none}.nogl #words{display:block;max-width:660px;margin:auto;padding:60px 24px}#words h2{margin:28px 0 8px}
+</style>
+<div id="ribbon" class="lay" inert></div>
+<section id="end" class="lay" inert><div><img id="card" alt=""><div><h2 data-t="end"></h2><p data-t="endp"></p><input id="name" maxlength="24" autocomplete="off"><div class="row"><button id="save" class="go" type="button" data-t="save" hidden></button><button id="again" class="alt" type="button" data-t="again"></button></div><p id="keep" data-t="hold"></p><small data-t="legal"></small><details><summary data-t="sources"></summary><ul id="srcs"></ul></details></div></div></section>
+<main id="words"></main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import { run } from './engine.js';
+import city from './city.js';
+run(city);
+</script>
+</body></html>
